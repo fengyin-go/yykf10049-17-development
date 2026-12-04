@@ -15,6 +15,9 @@
       </div>
     </header>
 
+    <RoutePackagePanel v-if="meta.key === 'route'" />
+    <LocationRevisitPanel v-if="meta.key === 'location'" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -104,6 +107,8 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import RoutePackagePanel from '@/components/RoutePackagePanel.vue'
+import LocationRevisitPanel from '@/components/LocationRevisitPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

@@ -5,7 +5,9 @@ export type EntryRow = {
   status: string
   pending: boolean
   abnormal: boolean
-  [field: string]: string | number | boolean
+  /** 领域附加信息（如出发申请、回访完成记录），不参与表格字段展示。 */
+  meta?: Record<string, unknown>
+  [field: string]: string | number | boolean | Record<string, unknown> | undefined
 }
 
 export type ModuleMeta = {
